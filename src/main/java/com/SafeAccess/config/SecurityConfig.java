@@ -19,7 +19,12 @@ public class SecurityConfig {
        //h(cd)2
         http.csrf().disable().cors().disable();
         //haap
-        http.authorizeHttpRequests().anyRequest().permitAll();
+        //http.authorizeHttpRequests().anyRequest().permitAll();
+        http.authorizeHttpRequests()
+                        .requestMatchers("/api/v1/auth/signUp","/api/v1/auth/signIn")
+                        .permitAll();
+
+        //this code of line help us to run AuthorizationFilter.class before jwtFilter class
         http.addFilterBefore(jwtFilter, AuthorizationFilter.class);
 
         return http.build();
